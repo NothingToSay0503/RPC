@@ -1,0 +1,4 @@
+jdk=com.cong.rpc.core.serializer.jdk.JdkSerializer
+hessian=com.cong.rpc.core.serializer.hessian.HessianSerializeFactory
+json=com.cong.rpc.core.serializer.json.JsonSerializer
+kryo=com.cong.rpc.core.serializer.kryo.KryoSerializeFactory
