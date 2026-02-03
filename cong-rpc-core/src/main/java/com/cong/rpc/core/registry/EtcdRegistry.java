@@ -239,7 +239,7 @@ public class EtcdRegistry implements Registry {
         try {
             leaseId = leaseClient.grant(30).get().getID();
             //以整体服务前缀+具体的服务为Key  拼接后为/rpc/userService:1.0/127.0.0.1:8081
-            String registerKey = ETCD_ROOT_PATH+serviceMetaInfo.getServiceNodeKe();
+            String registerKey = ETCD_ROOT_PATH+serviceMetaInfo.getServiceNodeKey();
             ByteSequence key= ByteSequence.from(registerKey, StandardCharsets.UTF_8);
             ByteSequence value=ByteSequence.from(JSONUtil.toJsonStr(serviceMetaInfo), StandardCharsets.UTF_8);
             //将键值对与租约关联
@@ -271,12 +271,12 @@ public class EtcdRegistry implements Registry {
     @Override
     public void unRegister(ServiceMetaInfo serviceMetaInfo) {
         try {
-            CloseableClient closeableClient = leaseKeepAliveClientMap.get(ETCD_ROOT_PATH + serviceMetaInfo.getServiceNodeKe());
+            CloseableClient closeableClient = leaseKeepAliveClientMap.get(ETCD_ROOT_PATH + serviceMetaInfo.getServiceNodeKey());
             if(closeableClient != null) {
                 closeableClient.close();
-                leaseKeepAliveClientMap.remove(ETCD_ROOT_PATH + serviceMetaInfo.getServiceNodeKe());
+                leaseKeepAliveClientMap.remove(ETCD_ROOT_PATH + serviceMetaInfo.getServiceNodeKey());
             }
-            kvClient.delete(ByteSequence.from(ETCD_ROOT_PATH+serviceMetaInfo.getServiceNodeKe(), StandardCharsets.UTF_8)).get();
+            kvClient.delete(ByteSequence.from(ETCD_ROOT_PATH+serviceMetaInfo.getServiceNodeKey(), StandardCharsets.UTF_8)).get();
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         } catch (ExecutionException e) {

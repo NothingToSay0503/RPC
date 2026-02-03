@@ -39,7 +39,7 @@ public class ServiceMetaInfo {
         //返回的字符串如 UserService:1.0
         return String.format("%s:%s", serviceName, serviceVersion);
     }
-    public String getServiceNodeKe(){
+    public String getServiceNodeKey(){
         //返回的字符串如: UserService:1.0/127.0.0.1:8081
         return String.format("%s/%s:%s", getServiceKey(),serviceHost, servicePort);
     }

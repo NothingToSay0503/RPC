@@ -1,1 +1,2 @@
 etcd=com.cong.rpc.core.registry.EtcdRegistry
+redis=com.cong.rpc.core.registry.RedisRegistry
