@@ -51,7 +51,7 @@ public class SerializerFactory {
     /**
      * 获取实例（懒加载）
      */
-    public static Serializer getInstance(String key) {
+    private static Serializer getInstance(String key) {
         return SpiLoader.getInstance(Serializer.class, key);
     }
 
@@ -64,6 +64,16 @@ public class SerializerFactory {
                 if (defaultSerializer == null) {
                     // 假设默认从配置读取，只在第一次使用时加载
                     String key = RpcApplication.getRpcConfig().getSerializer();
+                    defaultSerializer = getInstance(key);
+                }
+            }
+        }
+        return defaultSerializer;
+    }
+    public static Serializer getSerializer(String key) {
+        if (defaultSerializer == null) {
+            synchronized (SerializerFactory.class) {
+                if (defaultSerializer == null) {
                     defaultSerializer = getInstance(key);
                 }
             }

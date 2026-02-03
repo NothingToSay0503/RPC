@@ -10,6 +10,7 @@ import com.cong.rpc.core.registry.Registry;
 import com.cong.rpc.core.registry.RegistryFactory;
 import com.cong.rpc.core.server.HttpServer;
 import com.cong.rpc.core.server.VertxHttpServer;
+import com.cong.rpc.core.server.tcp.VertxTcpServer;
 
 /**
  * 简易服务消费者示例
@@ -22,21 +23,35 @@ public class ProviderExample {
 
     public static void main(String[] args) throws Exception {
         RpcApplication.getRpcConfig();
-        String serviceName=UserService.class.getName();
         RpcConfig rpcConfig=RpcApplication.getRpcConfig();
+        registerService(rpcConfig);
+//        RegistryConfig registryConfig=rpcConfig.getRegistryConfig();
+//        Registry registry= RegistryFactory.getRegistry(registryConfig.getRegistry());
+//
+//
+//        ServiceMetaInfo serviceMetaInfo=new ServiceMetaInfo();
+//        String serviceName=UserService.class.getName();
+//        serviceMetaInfo.setServiceName(serviceName);
+//        serviceMetaInfo.setServiceHost(rpcConfig.getServerHost());
+//        serviceMetaInfo.setServicePort(rpcConfig.getServerPort());
+//        registry.register(serviceMetaInfo);
+//        LocalRegistry.register(UserService.class.getName(),UserServiceImpl.class);
+
+
+//        HttpServer httpServer=new VertxHttpServer();
+//        httpServer.doStart(RpcApplication.getRpcConfig().getServerPort());
+        VertxTcpServer vertxTcpServer = new VertxTcpServer();
+        vertxTcpServer.doStart(RpcApplication.getRpcConfig().getServerPort());
+    }
+    public static void registerService(RpcConfig rpcConfig) throws Exception {
         RegistryConfig registryConfig=rpcConfig.getRegistryConfig();
         Registry registry= RegistryFactory.getRegistry(registryConfig.getRegistry());
         ServiceMetaInfo serviceMetaInfo=new ServiceMetaInfo();
+        String serviceName=UserService.class.getName();
         serviceMetaInfo.setServiceName(serviceName);
         serviceMetaInfo.setServiceHost(rpcConfig.getServerHost());
         serviceMetaInfo.setServicePort(rpcConfig.getServerPort());
         registry.register(serviceMetaInfo);
         LocalRegistry.register(UserService.class.getName(),UserServiceImpl.class);
-
-        HttpServer httpServer=new VertxHttpServer();
-//        System.out.println(RpcApplication.getRpcConfig().getServerPort());
-//        System.out.println(RpcApplication.getRpcConfig().getServerHost());
-//        System.out.println(RpcApplication.getRpcConfig().getSerializer());
-        httpServer.doStart(RpcApplication.getRpcConfig().getServerPort());
     }
 }

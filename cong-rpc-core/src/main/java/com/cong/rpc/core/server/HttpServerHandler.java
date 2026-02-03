@@ -32,7 +32,7 @@ public class HttpServerHandler implements Handler<HttpServerRequest> {
         // 指定序列化器
 //        final Serializer serializer = new KryoSerializeFactory();
 //        final Serializer serializer = new JdkSerializer();
-        final Serializer serializer= SerializerFactory.getInstance(RpcApplication.getRpcConfig().getSerializer());
+        final Serializer serializer= SerializerFactory.getSerializer(RpcApplication.getRpcConfig().getSerializer());
         System.out.println("采用序列化器"+serializer.getClass().getName());
         // 记录日志
         log.info("Received request: " + request.method() + " " + request.uri());
